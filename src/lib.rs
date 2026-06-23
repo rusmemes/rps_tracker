@@ -242,9 +242,9 @@ fn flush(state: &RpsState, requests: u64, epoch: u64, stripe: usize, b_idx: usiz
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::AtomicBool;
     use std::thread;
     use std::time::Duration;
-    use std::sync::atomic::AtomicBool;
 
     #[test]
     fn empty_tracker_reports_zero() {
@@ -419,19 +419,17 @@ mod tests {
         const THREADS: usize = 16;
 
         let stop = Arc::new(AtomicBool::new(false));
-        let ops = Arc::new(AtomicU64::new(0));
 
         let mut handles = Vec::new();
 
         for _ in 0..THREADS {
             let stop = stop.clone();
-            let ops = ops.clone();
             let service_clone = metrics_service.clone();
 
             handles.push(thread::spawn(move || {
                 while !stop.load(Ordering::Relaxed) {
                     service_clone.record(1);
-                    ops.fetch_add(1, Ordering::Relaxed);
+                    thread::sleep(Duration::from_millis(1));
                 }
 
                 service_clone.flush_thread_local();
@@ -449,6 +447,7 @@ mod tests {
         println!("{}", rps);
 
         assert!(rps > 0.0);
-        assert!(ops.load(Ordering::Relaxed) > 0);
+        assert!((rps as u32) < (THREADS as u32 * 1000));
+        assert!((rps as u32) > (THREADS as u32 * 1000) / 2);
     }
 }
