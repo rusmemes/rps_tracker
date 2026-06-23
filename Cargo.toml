@@ -1,0 +1,7 @@
+[package]
+name = "rps_tracker"
+version = "0.1.0"
+edition = "2024"
+description = "A high-performance, lock-free requests-per-second tracker. `RPSTracker` is designed for extremely high write throughput in multi-threaded services. It maintains a rolling time window of request counts and reports average requests per second without storing individual samples."
+license = "MIT"
+build = "build.rs"
