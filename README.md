@@ -96,8 +96,6 @@ Call this before reading the rate if recent observations are still buffered in t
 
 ```rust
 tracker.rps();
-tracker.requests_per_second();
-tracker.average_requests_per_second();
 ```
 
 ## Performance Characteristics

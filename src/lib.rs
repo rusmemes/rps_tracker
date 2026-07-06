@@ -105,6 +105,7 @@ impl RPSTracker {
     }
 
     #[inline(always)]
+    #[deprecated(since = "0.2.0", note = "use `record` instead")]
     pub fn record_request(&self) {
         self.record(1);
     }
@@ -154,11 +155,13 @@ impl RPSTracker {
     }
 
     #[inline(always)]
+    #[deprecated(since = "0.2.0", note = "use `rps` instead")]
     pub fn requests_per_second(&self) -> f64 {
         self.rps()
     }
 
     #[inline(always)]
+    #[deprecated(since = "0.2.0", note = "use `rps` instead")]
     pub fn average_requests_per_second(&self) -> f64 {
         self.rps()
     }
