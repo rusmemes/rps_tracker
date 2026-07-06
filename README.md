@@ -51,7 +51,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-rps_tracker = "0.1"
+rps_tracker = "0.2"
 ```
 
 ## Usage
