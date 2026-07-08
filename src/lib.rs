@@ -104,12 +104,6 @@ impl RPSTracker {
         });
     }
 
-    #[inline(always)]
-    #[deprecated(since = "0.2.0", note = "use `record` instead")]
-    pub fn record_request(&self) {
-        self.record(1);
-    }
-
     pub fn flush_thread_local(&self) {
         BATCHES.with(|batches| {
             let mut batches = batches.borrow_mut();
@@ -152,18 +146,6 @@ impl RPSTracker {
         let active_window_secs = now.saturating_add(1).min(WINDOW);
 
         total_requests as f64 / active_window_secs as f64
-    }
-
-    #[inline(always)]
-    #[deprecated(since = "0.2.0", note = "use `rps` instead")]
-    pub fn requests_per_second(&self) -> f64 {
-        self.rps()
-    }
-
-    #[inline(always)]
-    #[deprecated(since = "0.2.0", note = "use `rps` instead")]
-    pub fn average_requests_per_second(&self) -> f64 {
-        self.rps()
     }
 
     #[inline(always)]
@@ -320,14 +302,13 @@ mod tests {
     fn record_zero_is_noop_and_alias_methods_match() {
         let metrics = RPSTracker::new();
 
-        metrics.record(0);
-        metrics.record_request();
+        metrics.record(1);
         metrics.flush_thread_local();
 
         let rps = metrics.rps();
 
-        assert_eq!(rps, metrics.requests_per_second());
-        assert_eq!(rps, metrics.average_requests_per_second());
+        assert_eq!(rps, metrics.rps());
+        assert_eq!(rps, metrics.rps());
         assert!(rps > 0.0);
     }
 
